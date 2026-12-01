@@ -12,3 +12,7 @@ dependencies = [
   "pytest",
 ]
 
+
+[project.optional-dependencies]
+dev = ["ruff", "rumdl", "yamlfmt", "taplo"]
+all = ["langgraph>=0.2", "langchain-core", "qdrant-client", "pytest", "fastapi>=0.136.0", "pydantic>=2.13", "uvicorn>=0.46", "kubernetes>=32.0", "pyyaml>=6.0"]

@@ -1,5 +1,5 @@
-from models.orders import NewOrder, Order
 from fastapi import APIRouter
+from models.orders import NewOrder, Order
 
 router = APIRouter(
     prefix="/api/orders",
@@ -26,16 +26,17 @@ def read_item(item_id: int):
         order = orders[item_id]
         return {"order": order}
 
-    except IndexError as e:
+    except IndexError:
         return {"success": "false"}
 
-    except TypeError as e:
+    except TypeError:
         return {"success": "false"}
 
 
 @router.post("/")
 def create_item(new_order: NewOrder):
-    global last_order_id, orders
+    global last_order_id
+
     order: Order = Order(**new_order.dict())
     order.id = last_order_id
     last_order_id = last_order_id + 1

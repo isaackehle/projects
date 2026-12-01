@@ -1,6 +1,6 @@
 import ast
-import os
 from pathlib import Path
+
 
 def map_type(py_type):
     mapping = {
