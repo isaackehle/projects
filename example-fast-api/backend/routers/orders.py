@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from models.orders import NewOrder, Order
 
 router = APIRouter(
@@ -20,23 +20,20 @@ def read_items():
 
 @router.get("/{item_id}")
 def read_item(item_id: int):
-    try:
-        order = orders[item_id]
-        return {"order": order}
+    if item_id < 0 or item_id >= len(orders):
+        raise HTTPException(status_code=404, detail="Order not found")
 
-    except IndexError:
-        return {"success": "false"}
-
-    except TypeError:
-        return {"success": "false"}
+    order = orders[item_id]
+    return {"order": order}
 
 
 @router.post("/")
 def create_item(new_order: NewOrder):
     global last_order_id
 
+    # Create the new order with auto-generated ID
     order: Order = Order(**new_order.dict())
     order.id = last_order_id
-    last_order_id = last_order_id + 1
+    last_order_id += 1
     orders.append(order)
     return {"id": order.id}
