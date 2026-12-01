@@ -1,5 +1,12 @@
 {
-    "cSpell.words": [
-        "langgraph"
-    ]
+  "python.analysis.extraPaths": [
+    "packages/common",
+    "langgraph-prototype",
+    "reactive-ai",
+    "example-fast-api/backend",
+    "k8s_lab"
+  ],
+  "python.defaultInterpreterPath": ".venv/bin/python",
+  "python.analysis.useImportHeuristic": true,
+  "cSpell.words": ["langgraph", "qdrant"]
 }
