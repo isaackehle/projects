@@ -1,42 +1,35 @@
 {
   "version": 2,
-  "skills": {
-    "0": {
+  "skills": [
+    {
       "name": "web-design-guidelines",
       "source": "vercel-labs/agent-skills",
       "commit": "HEAD",
       "installed": true
     },
-    "1": {
+    {
       "name": "career-ops",
       "source": "local/skills",
       "path": "/Users/isaac/code/isaackehle/skills/career-ops",
       "installed": false
     },
-    "2": {
+    {
       "name": "writing-plans",
       "source": "local/skills",
       "path": "/Users/isaac/code/isaackehle/skills/writing-plans-superpowers",
       "installed": false
     },
-    "3": {
+    {
       "name": "executing-plans",
       "source": "local/skills",
       "path": "/Users/isaac/code/isaackehle/skills/executing-plans-superpowers",
       "installed": false
     },
-    "4": {
+    {
       "name": "semantic-versioning",
       "source": "local/skills",
       "path": "/Users/isaac/code/isaackehle/skills/semantic-versioning",
       "installed": false
-    },
-    "clean-code-guard": {
-      "source": "amElnagdy/guard-skills",
-      "commit": "95a54f2e366aafa0c2fd5fb7ee7e9c18e6779bee",
-      "sourceType": "github",
-      "skillPath": "skills/clean-code-guard/SKILL.md",
-      "computedHash": "58f8108455d339ae171e9417bb0fa35c567598392ed91c2e4d4a3cbadbffc181"
     }
-  }
+  ]
 }
