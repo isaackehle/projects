@@ -20,8 +20,6 @@ def read_items():
 
 @router.get("/{item_id}")
 def read_item(item_id: int):
-    global orders
-
     try:
         order = orders[item_id]
         return {"order": order}
