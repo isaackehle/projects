@@ -5,5 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "k8s_lab"
 version = "0.1.0"
-dependencies = []
-
+dependencies = [
+  "kubernetes>=32.0",
+  "pyyaml>=6.0",
+]

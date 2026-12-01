@@ -5,5 +5,8 @@ build-backend = "hatchling.build"
 [project]
 name = "reactive-ai"
 version = "0.1.0"
-dependencies = []
-
+dependencies = [
+  "fastapi>=0.136.0",
+  "pydantic>=2.13",
+  "uvicorn>=0.46",
+]
