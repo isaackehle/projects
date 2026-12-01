@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "skills": [
+    { "name": "web-design-guidelines", "source": "vercel-labs/agent-skills", "commit": "HEAD", "installed": true },
+    { "name": "career-ops", "source": "local/skills", "path": "/Users/isaac/code/isaackehle/skills/career-ops", "installed": false },
+    { "name": "writing-plans", "source": "local/skills", "path": "/Users/isaac/code/isaackehle/skills/writing-plans-superpowers", "installed": false },
+    { "name": "executing-plans", "source": "local/skills", "path": "/Users/isaac/code/isaackehle/skills/executing-plans-superpowers", "installed": false },
+    { "name": "semantic-versioning", "source": "local/skills", "path": "/Users/isaac/code/isaackehle/skills/semantic-versioning", "installed": false }
+  ]
+}
