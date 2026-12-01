@@ -1,0 +1,11 @@
+pre-commit:
+  parallel: true
+  commands:
+    ruff:
+      run: ruff check --fix . && ruff format .
+    rumdl:
+      run: rumdl {staged_files}
+    yamlfmt:
+      run: yamlfmt -w .
+    taplo:
+      run: taplo format
