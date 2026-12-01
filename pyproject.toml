@@ -5,6 +5,12 @@ description = "Multi-package workspace"
 requires-python = ">=3.13"
 optional-dependencies = { dev = ["ruff", "rumdl", "yamlfmt", "taplo"], langgraph = ["langgraph>=0.2", "langchain-core", "qdrant-client", "pytest"], fastapi = ["fastapi>=0.136.0", "pydantic>=2.13", "uvicorn>=0.46"], k8s = ["kubernetes>=32.0", "pyyaml>=6.0"], all = ["langgraph>=0.2", "langchain-core", "qdrant-client", "pytest", "fastapi>=0.136.0", "pydantic>=2.13", "uvicorn>=0.46", "kubernetes>=32.0", "pyyaml>=6.0"] }
 
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.format]
+quote-style = "single"
+
 [tool.hatch.build.targets.wheel]
 packages = [
   "packages/common",

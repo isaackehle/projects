@@ -8,5 +8,8 @@
   ],
   "python.defaultInterpreterPath": ".venv/bin/python",
   "python.analysis.useImportHeuristic": true,
+  "python.analysis.diagnosticSeverityOverrides": {
+    "reportMissingImports": "none"
+  },
   "cSpell.words": ["langgraph", "qdrant"]
 }
