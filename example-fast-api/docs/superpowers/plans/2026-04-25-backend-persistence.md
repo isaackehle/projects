@@ -46,8 +46,10 @@
   DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://user:password@localhost:5432/orders_db")
   engine = create_engine(DATABASE_URL, echo=True)
 
+
   def create_db_and_tables():
       SQLModel.metadata.create_all(engine)
+
 
   def get_session():
       with Session(engine) as session:
@@ -71,6 +73,7 @@
   from sqlmodel import SQLModel, Field
   from typing import Optional
   from datetime import datetime
+
 
   class Order(SQLModel, table=True):
       id: Optional[int] = Field(default=None, primary_key=True)
@@ -102,10 +105,12 @@
 
   router = APIRouter()
 
+
   @router.get("/orders", response_model=List[Order])
   def read_orders(session: Session = Depends(get_session)):
       orders = session.exec(select(Order)).all()
       return orders
+
 
   @router.post("/orders", response_model=Order)
   def create_order(order: Order, session: Session = Depends(get_session)):
@@ -113,6 +118,7 @@
       session.commit()
       session.refresh(order)
       return order
+
 
   @router.get("/orders/{order_id}", response_model=Order)
   def read_order(order_id: int, session: Session = Depends(get_session)):
@@ -142,9 +148,11 @@
 
   app = FastAPI()
 
+
   @app.on_event("startup")
   def on_startup():
       create_db_and_tables()
+
 
   app.include_router(orders.router)
   ```
