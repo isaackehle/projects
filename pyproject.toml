@@ -1,3 +1,10 @@
+[project]
+name = "projects"
+version = "0.0.0"
+description = "Multi-package workspace"
+requires-python = ">=3.13"
+optional-dependencies = { dev = ["ruff", "rumdl", "yamlfmt", "taplo"] }
+
 [tool.hatch.build.targets.wheel]
 packages = [
   "packages/common",
